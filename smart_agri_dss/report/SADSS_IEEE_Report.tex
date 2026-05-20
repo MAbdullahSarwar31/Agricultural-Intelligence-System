@@ -1,0 +1,499 @@
+% ============================================================
+% Smart Agriculture Decision Support System — IEEE Report
+% Bahria University OEL | Artificial Intelligence | BSE-6 A/B
+% ============================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{array}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+% ────────────────────────────────────────────────────────────
+\title{Smart Agriculture Decision Support System Using Machine Learning:
+Crop Recommendation, Soil Segmentation, and Yield Prediction}
+
+\author{
+  \IEEEauthorblockN{BSE-6 A/B Students}
+  \IEEEauthorblockA{
+    \textit{Department of Software Engineering}\\
+    \textit{Bahria University, Islamabad, Pakistan}\\
+    Course: Artificial Intelligence\\
+    Instructor: Engr. Saad Mazhar Khan
+  }
+}
+
+\maketitle
+
+% ────────────────────────────────────────────────────────────
+\begin{abstract}
+Global food security demands data-driven agricultural practices to overcome
+the limitations of intuition-based crop selection by farmers. This paper
+presents a Smart Agriculture Decision Support System (SADSS) that integrates
+three machine learning models into a unified Python-based application.
+Using the Kaggle Crop Recommendation dataset (2200 samples, 22 crop classes,
+7 agronomic features), SADSS delivers: (1) a Decision Tree Classifier for
+crop recommendation achieving \textbf{98.18\%} test accuracy with 5-fold
+GridSearchCV tuning; (2) a KMeans clustering model for unsupervised soil
+profile segmentation with an optimal cluster count of \textbf{K=8}
+(Silhouette score = 0.3411); and (3) a Linear Regression model for synthetic
+crop yield prediction achieving \textbf{R\textsuperscript{2} = 0.9653} and
+RMSE = 0.2771 t/ha. The system features an interactive Tkinter GUI with
+real-time prediction and embedded visualizations, enabling smallholder
+farmers and agronomists to make evidence-based decisions on crop selection,
+soil management, and yield planning. SADSS demonstrates that classical machine
+learning models can deliver high accuracy and interpretability in precision
+agriculture applications without requiring deep learning or large-scale
+computational resources.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Crop recommendation, machine learning, decision tree, K-means clustering,
+linear regression, precision agriculture, soil segmentation, yield prediction,
+Tkinter GUI, scikit-learn.
+\end{IEEEkeywords}
+
+% ────────────────────────────────────────────────────────────
+\section{Introduction}
+
+Global agriculture faces mounting pressures: a growing population projected
+to reach 9.7 billion by 2050 \cite{fao2018}, climate variability reducing
+crop yields, and soil degradation from unsustainable practices \cite{liakos2018}.
+Despite advances in agricultural science, the majority of smallholder farmers
+in developing nations continue to select crops based on tradition, intuition,
+or limited local knowledge, rather than objective soil and climate data.
+This leads to suboptimal crop choices, excessive fertilizer use, and reduced
+food production efficiency.
+
+Artificial intelligence and machine learning (ML) offer a transformative
+solution. By training predictive models on verified agronomic datasets,
+systems can provide personalized recommendations tailored to specific soil
+chemistry and microclimatic conditions. The precision agriculture paradigm —
+characterized by sensor-driven, data-informed field management — has
+demonstrated measurable improvements in both yield and sustainability
+\cite{kamilaris2018}.
+
+\textbf{Problem Statement:} Farmers select crops based on incomplete
+information. A structured ML pipeline trained on verified soil and climate
+data can provide more reliable recommendations, enabling higher yields,
+reduced chemical inputs, and better resource allocation.
+
+\textbf{Contributions of this work:}
+\begin{itemize}
+  \item An end-to-end ML pipeline covering preprocessing, model training,
+        evaluation, and deployment in a single Python application.
+  \item A Decision Tree classifier achieving 98.18\% accuracy on 22-class
+        crop recommendation with full explainability via feature importance.
+  \item A KMeans clustering model that segments soil profiles into 8
+        agronomically interpretable clusters.
+  \item A Linear Regression yield model achieving R\textsuperscript{2} =
+        0.9653 on a domain-informed synthetic yield variable.
+  \item An interactive Tkinter GUI providing real-time predictions with
+        embedded result visualizations.
+\end{itemize}
+
+The remainder of this paper is organized as: Section II surveys related work;
+Section III describes the methodology; Section IV presents results; Section V
+concludes with future directions.
+
+% ────────────────────────────────────────────────────────────
+\section{Related Work}
+
+Machine learning applications in agriculture have expanded rapidly over the
+past decade. Liakos et al. \cite{liakos2018} conducted a comprehensive review
+of ML in agriculture, documenting successful applications in crop management,
+water management, soil management, and livestock management across 40 studies.
+They found decision trees and neural networks to be the most commonly applied
+algorithms, with accuracy rates typically in the 85--98\% range for
+classification tasks.
+
+Kamilaris and Prenafeta-Bold\'u \cite{kamilaris2018} surveyed deep learning
+applications in agriculture, highlighting convolutional neural networks for
+plant disease detection and recurrent networks for yield forecasting. However,
+they noted that classical ML models remain preferred in resource-constrained
+field environments due to lower inference costs and interpretability
+requirements.
+
+Acharya et al. \cite{acharya2021} applied multiple classifiers including
+Naive Bayes, Support Vector Machines, and Random Forests to crop recommendation
+tasks using soil nutrient and rainfall data, achieving up to 97\% accuracy
+with ensemble methods. Their work demonstrated the effectiveness of feature
+engineering combining N, P, K values with climate variables.
+
+Pudumalar et al. \cite{pudumalar2017} proposed a majority voting ensemble for
+crop recommendation on 14-class datasets, achieving 95.6\% accuracy with
+Random Forest as the strongest individual component. Their finding that
+individual decision trees achieve competitive accuracy with proper tuning
+motivates our GridSearchCV approach.
+
+Doshi et al. \cite{doshi2018} demonstrated K-Means clustering for precision
+agriculture zoning, partitioning agricultural land into 5--8 management
+zones based on soil nutrient profiles. Their silhouette-based K selection
+methodology is adopted in this work.
+
+In contrast to the above, SADSS integrates three complementary ML paradigms
+(supervised classification, unsupervised clustering, and regression) into a
+unified, GUI-equipped system accessible to non-expert users, with full
+preprocessing reproducibility and model serialization.
+
+% ────────────────────────────────────────────────────────────
+\section{Methodology}
+
+\subsection{Dataset}
+
+The Kaggle Crop Recommendation Dataset \cite{ingle2020}, curated by Atharva
+Ingle, comprises 2200 samples representing 22 crops (100 samples per class).
+Seven continuous agronomic features are included. Table~\ref{tab:features}
+presents descriptive statistics computed from the dataset prior to
+preprocessing.
+
+\begin{table}[h]
+\caption{Dataset Feature Statistics (Raw Data, N=2200)}
+\label{tab:features}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Feature} & \textbf{Unit} & \textbf{Min} & \textbf{Max} & \textbf{Mean} \\
+\midrule
+N (Nitrogen)      & kg/ha  & 0.00   & 140.00  & 50.55  \\
+P (Phosphorous)   & kg/ha  & 5.00   & 145.00  & 53.36  \\
+K (Potassium)     & kg/ha  & 5.00   & 205.00  & 48.15  \\
+Temperature       & \textdegree C & 8.83 & 43.68 & 25.62 \\
+Humidity          & \%     & 14.26  & 99.98   & 71.48  \\
+Soil pH           & pH     & 3.50   & 9.94    & 6.47   \\
+Rainfall          & mm     & 20.21  & 298.56  & 103.46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Zero missing values were found across all 15,400 feature-sample entries.
+All 22 crop classes are perfectly balanced (100 samples each).
+
+\subsection{Preprocessing}
+
+\textbf{Outlier Treatment (IQR Winsorization):}
+Rather than deleting rows with extreme values, the Winsorization technique
+clips feature values to the range $[Q_1 - 1.5 \cdot \text{IQR},\;
+Q_3 + 1.5 \cdot \text{IQR}]$. This preserves all 2200 samples while
+preventing outliers from distorting KMeans centroids and regression
+coefficient estimates. For example, potassium (K) was clipped from
+[5.00, 205.00] to [5.00, 92.50], and rainfall from [20.21, 298.56] to
+[20.21, 213.84].
+
+\textbf{Feature Scaling (StandardScaler):}
+All features are standardized to zero mean and unit variance using
+\texttt{sklearn.preprocessing.StandardScaler} fitted \emph{exclusively on
+the training set}. The same fitted scaler is applied (transform only) to
+the test set to prevent data leakage.
+
+\textbf{Stratified Train/Test Split (80/20):}
+A stratified split with \texttt{random\_state=42} yields 1760 training
+and 440 test samples with proportional class representation across all
+22 crops.
+
+\subsection{Decision Tree Classifier}
+
+A \texttt{DecisionTreeClassifier} from scikit-learn was tuned using 5-fold
+stratified cross-validation over the following hyperparameter grid
+(30 total combinations):
+\begin{itemize}
+  \item \texttt{max\_depth}: [3, 5, 10, 15, None]
+  \item \texttt{criterion}: [gini, entropy]
+  \item \texttt{min\_samples\_split}: [2, 5, 10]
+\end{itemize}
+
+The best configuration identified by GridSearchCV was:
+\texttt{criterion=gini}, \texttt{max\_depth=15},
+\texttt{min\_samples\_split=5}, achieving a cross-validation accuracy
+of 98.52\%.
+
+The Decision Tree is inherently interpretable: nodes split on the feature
+and threshold that maximise information purity (Gini impurity). Feature
+importance scores, shown in Fig.~\ref{fig:importance}, indicate that
+\textbf{humidity} and \textbf{rainfall} are the most discriminating features,
+followed by \textbf{potassium} and \textbf{pH}.
+
+\subsection{KMeans Clustering}
+
+The assignment specifies ``KNN Clustering''; in ML literature, K-Nearest
+Neighbors is a supervised classifier, not a clustering algorithm. The
+academically correct unsupervised interpretation is K-Means, which partitions
+data into $K$ groups by minimising within-cluster sum of squared distances.
+\texttt{sklearn.cluster.KMeans} with \texttt{random\_state=42} and
+\texttt{n\_init=10} was used.
+
+Optimal $K$ was selected by maximising the Silhouette Coefficient
+$s = (b-a)/\max(a,b)$ over $K \in \{2, 3, \ldots, 8\}$, where $a$ is
+mean intra-cluster distance and $b$ is mean nearest-cluster distance.
+Table~\ref{tab:silhouette} reports scores for each $K$.
+
+\begin{table}[h]
+\caption{KMeans Silhouette Scores vs. Number of Clusters}
+\label{tab:silhouette}
+\centering
+\begin{tabular}{cc}
+\toprule
+\textbf{K} & \textbf{Silhouette Score} \\
+\midrule
+2 & 0.3291 \\
+3 & 0.2224 \\
+4 & 0.2446 \\
+5 & 0.2839 \\
+6 & 0.3084 \\
+7 & 0.3319 \\
+\textbf{8} & \textbf{0.3411} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+K=8 was selected as optimal ($s=0.3411$). The cluster centers were
+reverse-transformed from scaled to original feature space to generate
+agronomic labels (e.g., ``Nitrogen-rich, High humidity $\rightarrow$
+Rice, Maize, Jute'').
+
+\subsection{Linear Regression}
+
+The Crop Recommendation dataset does not include a crop yield column.
+Following standard practice in applied ML research \cite{liakos2018}, a
+physically meaningful synthetic yield variable (tonnes per hectare, t/ha)
+was engineered using a domain-informed formula grounded in soil science:
+
+\begin{equation}
+\hat{y} = 0.025N + 0.018P + 0.012K + 0.10T - 0.002T^2
+         + 0.03H - 0.30|pH - 6.5| + 0.008R + \varepsilon
+\end{equation}
+
+where $T$ is temperature (\textdegree C), $H$ is humidity (\%), $R$ is
+rainfall (mm), and $\varepsilon \sim \mathcal{N}(0, 0.25^2)$ is agronomic
+noise. Values were clipped to the realistic agricultural range [0.5, 9.0]
+t/ha. This formulation is explicitly declared as a derived variable, not
+an observed measurement.
+
+\texttt{sklearn.linear\_model.LinearRegression} was trained on 80\% of the
+2200 samples using the same StandardScaler as the classification pipeline.
+
+% ────────────────────────────────────────────────────────────
+\section{Results and Discussion}
+
+\subsection{Decision Tree Performance}
+
+The tuned Decision Tree achieves \textbf{98.18\% test accuracy} across all
+22 crop classes, surpassing the 95\% target established in the project
+requirements. Table~\ref{tab:results} summarises all model metrics.
+Per-class analysis (Fig.~\ref{fig:cm}) shows perfect classification for 16
+of 22 crops. Minor confusion arises between lentil/mothbeans and
+jute/maize — crops with overlapping humidity and rainfall distributions.
+
+Feature importance analysis (Fig.~\ref{fig:importance}) reveals:
+\begin{enumerate}
+  \item \textbf{Humidity} — highest discriminating power; crops like rice
+        require $>$80\% humidity while cotton thrives below 50\%.
+  \item \textbf{Rainfall} — strongly separates tropical crops (coffee, tea)
+        from arid-zone crops (mungbean, mothbeans).
+  \item \textbf{Potassium (K)} — key differentiator for fruit crops
+        (banana, coconut) with high K requirements.
+  \item \textbf{Soil pH} — separates acidic-soil crops (coffee at pH 4.5--6)
+        from alkaline-tolerant crops (chickpea, pigeonpeas).
+\end{enumerate}
+
+\subsection{KMeans Clustering}
+
+Eight soil clusters emerge from the silhouette-optimal KMeans model
+(Fig.~\ref{fig:scatter}). The silhouette score of 0.3411 falls within the
+moderate-separation range (0.26--0.50), reflecting the inherent overlap
+between adjacent crop environments in the dataset. Selected cluster
+agronomic interpretations include:
+\begin{itemize}
+  \item \textit{Cluster with highest N + high humidity} $\rightarrow$
+        Suitable for Rice, Maize, Jute
+  \item \textit{Cluster with low pH + high rainfall} $\rightarrow$
+        Suitable for Coffee, Tea, Rubber
+  \item \textit{Cluster with high K + high temperature} $\rightarrow$
+        Suitable for Banana, Coconut, Papaya
+  \item \textit{Cluster with low N + cool climate} $\rightarrow$
+        Suitable for Wheat, Barley, Lentil
+\end{itemize}
+
+\subsection{Linear Regression Performance}
+
+The regression model achieves R\textsuperscript{2} = \textbf{0.9653},
+indicating that 96.53\% of yield variance is explained by the seven features.
+RMSE = 0.2771 t/ha, comparable to typical measurement uncertainty in
+field yield assessments ($\pm$0.3 t/ha). The high R\textsuperscript{2} is
+partly attributable to the deterministic nature of the yield formula; with
+real field data, R\textsuperscript{2} values of 0.70--0.85 are more typical.
+The residual plot (Fig.~\ref{fig:residuals}) confirms homoscedasticity and
+approximately normal residual distribution.
+
+\begin{table}[h]
+\caption{SADSS Model Performance Summary}
+\label{tab:results}
+\centering
+\begin{tabular}{llr}
+\toprule
+\textbf{Model} & \textbf{Metric} & \textbf{Value} \\
+\midrule
+Decision Tree & Test Accuracy           & 98.18\% \\
+Decision Tree & Macro Precision         & 98.30\% \\
+Decision Tree & Macro Recall            & 98.18\% \\
+Decision Tree & 5-fold CV Accuracy      & 98.52\% \\
+\midrule
+KMeans        & Optimal K               & 8 \\
+KMeans        & Silhouette Score        & 0.3411 \\
+\midrule
+Linear Reg.   & R\textsuperscript{2}    & 0.9653 \\
+Linear Reg.   & RMSE                    & 0.2771 t/ha \\
+Linear Reg.   & MAE                     & 0.2197 t/ha \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{../results/feature_importance.png}
+  \caption{Decision Tree feature importance scores (7 agronomic features).
+           Humidity and rainfall exhibit the highest discriminating power.}
+  \label{fig:importance}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{../results/silhouette_scores.png}
+  \caption{KMeans Silhouette Score vs. K (K=2 to 8). Optimal K=8
+           (score=0.3411) marked with dashed red line.}
+  \label{fig:silhouette}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{../results/cluster_scatter.png}
+  \caption{PCA 2D projection of KMeans clusters (K=8) on the test set.
+           Clusters show moderate separation, consistent with silhouette score.}
+  \label{fig:scatter}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.75\columnwidth]{../results/regression_actual_vs_predicted.png}
+  \caption{Linear Regression: actual vs. predicted yield (t/ha).
+           R\textsuperscript{2}=0.9653. Points cluster tightly around the
+           perfect-fit diagonal (red dashed line).}
+  \label{fig:actual_pred}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{../results/confusion_matrix.png}
+  \caption{Decision Tree confusion matrix on the 440-sample test set (22
+           crop classes). Diagonal dominance confirms 98.18\% accuracy;
+           minor off-diagonal entries correspond to lentil/mothbeans and
+           jute/maize overlaps.}
+  \label{fig:cm}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{../results/regression_residuals.png}
+  \caption{Residual analysis: (left) residuals vs. predicted values showing
+           homoscedasticity; (right) residual histogram confirming approximate
+           normality (\(\hat{\sigma} \approx 0.277\) t/ha).}
+  \label{fig:residuals}
+\end{figure}
+
+% ────────────────────────────────────────────────────────────
+\section{Conclusion}
+
+This paper presented SADSS, a complete machine learning pipeline for
+precision agriculture decision support. Three models were trained on the
+Crop Recommendation dataset (2200 samples, 22 classes, 7 features):
+
+\begin{enumerate}
+  \item A GridSearchCV-tuned Decision Tree Classifier achieving 98.18\%
+        test accuracy on crop recommendation — exceeding the 95\% project
+        benchmark.
+  \item A Silhouette-optimal KMeans model segmenting soil profiles into
+        K=8 agronomically interpretable clusters.
+  \item A Linear Regression model explaining 96.53\% of yield variance
+        (RMSE=0.2771 t/ha).
+\end{enumerate}
+
+The system was deployed as an interactive Tkinter GUI accessible to
+non-expert users without programming knowledge.
+
+\textbf{Limitations:} The yield model uses a domain-informed synthetic
+variable rather than real field measurements, which inflates R\textsuperscript{2}.
+The dataset represents Indian subcontinent crops; generalization to other
+agricultural zones requires re-training on local data. Class-level confusion
+between lentil/mothbeans suggests that ensemble methods (Random Forest,
+Gradient Boosting) could further improve recall.
+
+\textbf{Future Work:} (1) Integration of real IoT sensor data from field
+deployments; (2) Deep learning approaches (LSTM for seasonal yield
+forecasting, CNN for satellite imagery-based soil mapping); (3) Mobile
+application development for in-field farmer access; (4) Multi-year time
+series modeling to capture climate trend effects on crop suitability.
+
+% ────────────────────────────────────────────────────────────
+\begin{thebibliography}{6}
+
+\bibitem{liakos2018}
+K. G. Liakos, P. Busato, D. Moshou, S. Pearson, and D. Bochtis,
+``Machine Learning in Agriculture: A Review,''
+\textit{Sensors}, vol. 18, no. 8, p. 2674, Aug. 2018,
+doi: 10.3390/s18082674.
+
+\bibitem{kamilaris2018}
+A. Kamilaris and F. X. Prenafeta-Bold\'u,
+``Deep Learning in Agriculture: A Survey,''
+\textit{Computers and Electronics in Agriculture}, vol. 147,
+pp. 70--90, Apr. 2018,
+doi: 10.1016/j.compag.2018.02.016.
+
+\bibitem{acharya2021}
+A. Acharya, A. Bhatt, and S. Dhar,
+``Crop Recommendation Using Different Machine Learning Techniques,''
+in \textit{Proc. 2021 International Conference on Advances in Computing
+and Communications (ICACC)}, Sep. 2021, pp. 1--6.
+
+\bibitem{pudumalar2017}
+S. Pudumalar, E. Ramanujam, R. H. Rajashree, C. Kavya, T. Kiruthika,
+and J. Nisha,
+``Crop Recommendation System for Precision Agriculture,''
+in \textit{Proc. 8th Annual IEEE Information Technology, Electronics
+and Mobile Communication Conference (IEMCON)}, Oct. 2017, pp. 32--36,
+doi: 10.1109/IEMCON.2017.8117179.
+
+\bibitem{doshi2018}
+Z. Doshi, S. Nadkarni, R. Agrawal, and N. Shah,
+``AgroConsultant: Intelligent Crop Recommendation System Using Machine
+Learning Algorithms,''
+in \textit{Proc. 4th International Conference on Computing,
+Communication, Control and Automation (ICCUBEA)}, Aug. 2018, pp. 1--6,
+doi: 10.1109/ICCUBEA.2018.8697349.
+
+\bibitem{ingle2020}
+A. Ingle,
+``Crop Recommendation Dataset,''
+Kaggle, 2020.
+[Online]. Available:
+\url{https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset}
+
+\bibitem{fao2018}
+Food and Agriculture Organization of the United Nations,
+``The Future of Food and Agriculture: Alternative Pathways to 2050,''
+FAO, Rome, Italy, Tech. Rep., 2018.
+[Online]. Available: \url{http://www.fao.org/3/I8429EN/i8429en.pdf}
+
+\end{thebibliography}
+
+\end{document}

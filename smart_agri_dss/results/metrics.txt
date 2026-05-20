@@ -1,0 +1,26 @@
+SMART AGRICULTURE DSS - Model Metrics Summary
+==================================================
+
+==================================================
+MODEL A — Decision Tree Classifier
+==================================================
+Best Params      : {'criterion': 'gini', 'max_depth': 15, 'min_samples_split': 5}
+Best CV Accuracy : 0.9852
+Test Accuracy    : 0.9818  (98.18%)
+Test Precision   : 0.9830  (macro)
+Test Recall      : 0.9818  (macro)
+
+==================================================
+MODEL B — KMeans Clustering
+==================================================
+Silhouette scores : {2: 0.3291, 3: 0.2224, 4: 0.2446, 5: 0.2839, 6: 0.3084, 7: 0.3319, 8: 0.3411}
+Optimal K         : 8
+Best Silhouette   : 0.3411
+
+==================================================
+MODEL C — Linear Regression (Yield Prediction)
+==================================================
+MSE   : 0.0768
+RMSE  : 0.2771 t/ha
+MAE   : 0.2197 t/ha
+R2    : 0.9653

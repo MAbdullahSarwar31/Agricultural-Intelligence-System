@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SADSS v2.0 - Smart Agriculture Decision Support System</title>
+    <!-- Plus Jakarta Sans Font for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js for beautiful real-time horizontal confidence charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+    <!-- TOP HEADER BANNER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-area">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="currentColor"/>
+                </svg>
+                <div class="logo-text">
+                    <h1>SADSS v2.0</h1>
+                    <p>Smart Agriculture Decision Support System</p>
+                </div>
+            </div>
+            <div class="academic-info">
+                <div class="academic-text">
+                    <strong>Bahria University OEL</strong>
+                    <span>Artificial Intelligence Department</span>
+                </div>
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    <span>Live Inference Connected</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD VIEWPORT -->
+    <main class="dashboard-viewport">
+        <div class="dashboard-grid">
+            
+            <!-- LEFT PANEL: TELEMETRY CONTROL CONTROLS -->
+            <section class="control-panel glassmorphic-card">
+                <div class="panel-header">
+                    <svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    <h2>Agronomic Parameter Control</h2>
+                </div>
+                <p class="panel-subtitle">Adjust the soil nutrients and climatic attributes to generate immediate farm analytics.</p>
+                
+                <form id="telemetry-form" class="telemetry-form">
+                    
+                    <!-- SECTION 1: SOIL PROFILE -->
+                    <div class="form-section">
+                        <h3 class="section-title">Soil Nutrient Analysis</h3>
+                        
+                        <!-- NITROGEN -->
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <label for="N"><span class="nutrient-symbol nitrogen">N</span> Nitrogen</label>
+                                <span class="input-unit">kg/ha</span>
+                            </div>
+                            <div class="slider-box-row">
+                                <input type="range" id="N-slider" min="0" max="140" step="1" value="65" class="range-slider">
+                                <input type="number" id="N" name="N" min="0" max="140" value="65" class="number-input">
+                            </div>
+                            <div class="range-indicator">Optimized range: [0 – 140]</div>
+                        </div>
+
+                        <!-- PHOSPHOROUS -->
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <label for="P"><span class="nutrient-symbol phosphorus">P</span> Phosphorous</label>
+                                <span class="input-unit">kg/ha</span>
+                            </div>
+                            <div class="slider-box-row">
+                                <input type="range" id="P-slider" min="5" max="145" step="1" value="50" class="range-slider">
+                                <input type="number" id="P" name="P" min="5" max="145" value="50" class="number-input">
+                            </div>
+                            <div class="range-indicator">Optimized range: [5 – 145]</div>
+                        </div>
+
+                        <!-- POTASSIUM -->
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <label for="K"><span class="nutrient-symbol potassium">K</span> Potassium</label>
+                                <span class="input-unit">kg/ha</span>
+                            </div>
+                            <div class="slider-box-row">
+                                <input type="range" id="K-slider" min="5" max="205" step="1" value="40" class="range-slider">
+                                <input type="number" id="K" name="K" min="5" max="205" value="40" class="number-input">
+                            </div>
+                            <div class="range-indicator">Optimized range: [5 – 205]</div>
+                        </div>
+
+                        <!-- SOIL pH -->
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <label for="ph"><span class="nutrient-symbol ph">pH</span> Soil pH</label>
+                                <span class="input-unit">Scale</span>
+                            </div>
+                            <div class="slider-box-row">
+                                <input type="range" id="ph-slider" min="3.5" max="9.94" step="0.1" value="6.5" class="range-slider">
+                                <input type="number" id="ph" name="ph" min="3.5" max="9.94" step="0.01" value="6.5" class="number-input">
+                            </div>
+                            <div class="range-indicator">Optimized range: [3.50 – 9.94]</div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: CLIMATE PROFILE -->
+                    <div class="form-section">
+                        <h3 class="section-title">Microclimate Telemetry</h3>
+                        
+                        <!-- TEMPERATURE -->
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <label for="temperature"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg> Temperature</label>
+                                <span class="input-unit">°C</span>
+                            </div>
+                            <div class="slider-box-row">
+                                <input type="range" id="temperature-slider" min="8.8" max="43.7" step="0.1" value="25.4" class="range-slider">
+                                <input type="number" id="temperature" name="temperature" min="8.8" max="43.7" step="0.1" value="25.4" class="number-input">
+                            </div>
+                            <div class="range-indicator">Optimized range: [8.8 – 43.7]</div>
+                        </div>
+
+                        <!-- HUMIDITY -->
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <label for="humidity"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg> Humidity</label>
+                                <span class="input-unit">%</span>
+                            </div>
+                            <div class="slider-box-row">
+                                <input type="range" id="humidity-slider" min="14.3" max="99.98" step="0.1" value="78.2" class="range-slider">
+                                <input type="number" id="humidity" name="humidity" min="14.3" max="99.98" step="0.1" value="78.2" class="number-input">
+                            </div>
+                            <div class="range-indicator">Optimized range: [14.3 – 99.98]</div>
+                        </div>
+
+                        <!-- RAINFALL -->
+                        <div class="input-group">
+                            <div class="input-label-row">
+                                <label for="rainfall"><svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25M8 16v6M12 18v4M16 16v6"/></svg> Rainfall</label>
+                                <span class="input-unit">mm</span>
+                            </div>
+                            <div class="slider-box-row">
+                                <input type="range" id="rainfall-slider" min="20.2" max="298.6" step="0.1" value="105.5" class="range-slider">
+                                <input type="number" id="rainfall" name="rainfall" min="20.2" max="298.6" step="0.1" value="105.5" class="number-input">
+                            </div>
+                            <div class="range-indicator">Optimized range: [20.2 – 298.6]</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="submit-btn">
+                        <span>Execute Agronomic Models</span>
+                        <svg class="btn-spinner" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="31.415, 31.415" fill="none"/>
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <!-- RIGHT PANEL: UNIFIED ANALYTICS VIEW -->
+            <section class="analytics-panel">
+                
+                <!-- MODEL RESPONSE HIGHLIGHTS GRID -->
+                <div class="response-cards-grid">
+                    
+                    <!-- CARD 1: DECISION TREE CROP RECOMMENDATION -->
+                    <div class="response-card recommendation-card glassmorphic-card">
+                        <div class="card-header">
+                            <div class="card-badge badge-green">Classifier Engine</div>
+                            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" />
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <h3>Recommended Crop</h3>
+                            <div class="primary-result" id="crop-result">--</div>
+                            <div class="chart-container">
+                                <canvas id="confidence-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 2: KMEANS CLUSTERING SOIL SEGMENTATION -->
+                    <div class="response-card clustering-card glassmorphic-card">
+                        <div class="card-header">
+                            <div class="card-badge badge-teal">Clustering Engine</div>
+                            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" />
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <h3>Soil Profile Segment</h3>
+                            <div class="primary-result" id="cluster-result">--</div>
+                            
+                            <div class="detail-badge-group">
+                                <div class="detail-badge-title">Segment Attributes:</div>
+                                <div id="cluster-description" class="segment-attributes-text">--</div>
+                            </div>
+                            
+                            <div class="advice-card">
+                                <strong>Dynamic Crop Suitability:</strong>
+                                <span id="cluster-hint">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 3: LINEAR REGRESSION YIELD FORECAST -->
+                    <div class="response-card yield-card glassmorphic-card">
+                        <div class="card-header">
+                            <div class="card-badge badge-amber">Regression Engine</div>
+                            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" />
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <h3>Forecasted Yield</h3>
+                            <div class="primary-result" id="yield-result">-- <span class="result-unit">t/ha</span></div>
+                            
+                            <div class="progress-container">
+                                <div class="progress-bar-row">
+                                    <span>Yield Spectrum Spectrum</span>
+                                    <span id="yield-percent-text">0%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="yield-progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <div class="yield-badge-container">
+                                <span id="yield-rating-badge" class="rating-badge">Ready for Calculation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SCIENTIFIC VERIFICATION DRAWER / GALLERY -->
+                <div class="scientific-gallery-card glassmorphic-card">
+                    <div class="panel-header tab-header-row">
+                        <div class="panel-header-left">
+                            <svg class="panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3v18h18M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+                            </svg>
+                            <h2>Model Diagnostics & Analytics Reports</h2>
+                        </div>
+                        <div class="gallery-tabs">
+                            <button class="gallery-tab active" data-tab="classification">Crop Classification</button>
+                            <button class="gallery-tab" data-tab="soil">Soil Clusters</button>
+                            <button class="gallery-tab" data-tab="regression">Yield Regression</button>
+                            <button class="gallery-tab" data-tab="suitability">Crop Suitability Advisor</button>
+                        </div>
+                    </div>
+
+                    <!-- TAB CONTENTS -->
+                    <div class="tab-viewport">
+                        
+                        <!-- TAB 1: CLASSIFICATION DIAGNOSTICS -->
+                        <div class="tab-pane active" id="pane-classification">
+                            <div class="diagnostics-grid">
+                                <div class="diagnostic-chart-container" style="height: 320px;">
+                                    <h4>Classification Metrics (Precision, Recall, F1)</h4>
+                                    <div style="position: relative; height: 230px; width: 100%;">
+                                        <canvas id="diagnostics-metrics-chart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="diagnostic-chart-container" style="height: 320px; overflow: hidden;">
+                                    <h4>Dynamic Confusion Matrix Highlight</h4>
+                                    <div style="overflow-y: auto; max-height: 230px; margin-top: 10px;">
+                                        <table style="width:100%; border-collapse: collapse; font-size:11.5px; text-align:center; color: var(--text-main);">
+                                            <thead>
+                                                <tr style="background:var(--bg-primary); border-bottom: 2px solid rgba(27, 67, 50, 0.1);">
+                                                    <th style="padding:8px; font-weight:700; text-align:left;">Actual \ Predicted</th>
+                                                    <th style="padding:8px; font-weight:700; color:var(--green-emerald);" id="cm-header-pred">Predicted Crop</th>
+                                                    <th style="padding:8px; font-weight:700; color:var(--text-muted);">Other Crops</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr id="cm-row-predicted" style="border-bottom:1px solid rgba(27, 67, 50, 0.08); transition: background 0.3s;">
+                                                    <td style="padding:10px; font-weight:700; text-align:left; color:var(--green-emerald);" id="cm-cell-actual">Predicted Crop</td>
+                                                    <td style="padding:10px; font-weight:800; background:rgba(45, 106, 79, 0.12); color:var(--green-dark); font-size: 13px;" id="cm-cell-match">--%</td>
+                                                    <td style="padding:10px; color:var(--text-muted);" id="cm-cell-mismatch">--%</td>
+                                                </tr>
+                                                <tr style="border-bottom:1px solid rgba(27, 67, 50, 0.08);">
+                                                    <td style="padding:10px; font-weight:700; text-align:left; color:var(--text-muted);">Other Crops</td>
+                                                    <td style="padding:10px; color:var(--error-red); font-weight: 600;" id="cm-cell-false-pos">--%</td>
+                                                    <td style="padding:10px; font-weight:700; background:rgba(0,0,0,0.02);" id="cm-cell-others-match">--%</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Dynamic diagnostic insight card -->
+                            <div class="dynamic-diagnostic-overlay glassmorphic-card" style="margin-top: 20px; border-left: 5px solid var(--green-emerald);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                    <h4 style="margin: 0; font-size: 14px; font-weight: 750; color: var(--green-dark);">Live Classifier Insight: <span id="diag-predicted-crop" style="color: var(--green-emerald);">--</span></h4>
+                                    <span class="card-badge badge-green">98.18% Accuracy Model</span>
+                                </div>
+                                <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin: 0;">
+                                    For the predicted crop <strong id="diag-crop-name">--</strong>, the decision tree traversed decision boundaries primarily influenced by <span id="diag-crop-drivers" style="font-weight: 700; color: var(--green-dark);">--</span>. Confidence score for this instance is <strong id="diag-crop-confidence">--%</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: SOIL CLUSTERING DIAGNOSTICS -->
+                        <div class="tab-pane" id="pane-soil">
+                            <div class="diagnostics-grid">
+                                <div class="diagnostic-chart-container" style="height: 320px;">
+                                    <h4>Optimal Cluster Evaluation (Silhouette Scores)</h4>
+                                    <div style="position: relative; height: 230px; width: 100%;">
+                                        <canvas id="diagnostics-silhouette-chart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="diagnostic-chart-container" style="height: 320px;">
+                                    <h4>2D PCA Segment Cluster Scatter Plot</h4>
+                                    <div style="position: relative; height: 230px; width: 100%;">
+                                        <canvas id="diagnostics-pca-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Dynamic clustering insight card -->
+                            <div class="dynamic-diagnostic-overlay glassmorphic-card" style="margin-top: 20px; border-left: 5px solid var(--green-mint);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                    <h4 style="margin: 0; font-size: 14px; font-weight: 750; color: var(--green-dark);">Live Clustering Trace: <span id="diag-predicted-cluster" style="color: var(--green-emerald);">--</span></h4>
+                                    <span class="card-badge badge-teal">K-Means Pipeline</span>
+                                </div>
+                                <p id="diag-cluster-deviation" style="font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin: 0;">
+                                    Calculating segment attributes and deviations...
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: REGRESSION DIAGNOSTICS -->
+                        <div class="tab-pane" id="pane-regression">
+                            <div class="diagnostics-grid">
+                                <div class="diagnostic-chart-container" style="height: 320px;">
+                                    <h4>Model Fit: Actual vs Predicted Yield</h4>
+                                    <div style="position: relative; height: 230px; width: 100%;">
+                                        <canvas id="diagnostics-regression-chart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="diagnostic-chart-container" style="height: 320px;">
+                                    <h4>Explainable AI (XAI): Yield Attributions</h4>
+                                    <div style="position: relative; height: 230px; width: 100%;">
+                                        <canvas id="diagnostics-xai-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Dynamic yield insight card -->
+                            <div class="dynamic-diagnostic-overlay glassmorphic-card" style="margin-top: 20px; border-left: 5px solid var(--accent-gold);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                    <h4 style="margin: 0; font-size: 14px; font-weight: 750; color: var(--green-dark);">Live Yield Attribution: <span id="diag-predicted-yield" style="color: var(--accent-gold);">--</span></h4>
+                                    <span class="card-badge badge-amber">R² = 96.53% Fit</span>
+                                </div>
+                                <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin: 0;">
+                                    Attribution breakdown of the forecasted yield based on linear regression coefficients:
+                                    <span id="diag-yield-attribution" style="display: block; font-family: monospace; font-size: 11.5px; margin-top: 6px; color: var(--green-dark); font-weight: bold;">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 4: FIELD SUITABILITY & CROP ADVICE -->
+                        <div class="tab-pane" id="pane-suitability">
+                            <div class="suitability-analytics-grid">
+                                <div class="diagnostic-chart-container">
+                                    <h4>🎯 Field Telemetry vs. Optimal Crop Profile</h4>
+                                    <div class="radar-chart-wrapper">
+                                        <canvas id="suitability-radar-chart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="diagnostic-chart-container">
+                                    <h4>📋 Agronomic Expert Recommendations</h4>
+                                    <div id="expert-advice-list" class="expert-advice-list">
+                                        <!-- Dynamic advice cards go here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>SADSS v2.0 — Developed for Bahria University OEL - Artificial Intelligence Course. Built with Scikit-Learn & Flask.</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
